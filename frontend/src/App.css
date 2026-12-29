@@ -1,0 +1,592 @@
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff;
+  color: #171717;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: #fff;
+}
+
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+  height: 65px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.logo {
+  color: #171717;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo-hot {
+  color: #d71920;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navbar nav a {
+  color: #666;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: #d71920;
+}
+
+.profile-button {
+  background: #d71920;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+/* ==============================
+   MAIN FEED
+============================== */
+
+.feed {
+  width: 100%;
+  padding: 28px 4%;
+}
+
+.feed-heading {
+  margin-bottom: 25px;
+}
+
+.feed-heading h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.feed-heading p {
+  color: #737373;
+  font-size: 13px;
+}
+
+
+/* ==============================
+   VIDEO GRID
+============================== */
+
+.video-feed {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+
+.video-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 9px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  border-color: #d71920;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.video-card:focus-visible,
+.suggestion-card:focus-visible {
+  outline: 2px solid #d71920;
+  outline-offset: 3px;
+}
+
+
+/* ==============================
+   VIDEO PLAYER
+============================== */
+
+.video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f1f1f1;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+ display: grid;
+ width: 42px;
+ height: 42px;
+ place-items: center;
+  border-radius: 50%;
+ background: rgba(215, 25, 32, 0.92);
+  color: #fff;
+  font-size: 15px;
+ pointer-events: none;
+ transition: opacity 0.2s ease;
+}
+
+.video-card:hover .preview-play {
+ opacity: 0;
+}
+
+/* ==============================
+   VIDEO INFORMATION
+============================== */
+
+.video-info {
+  padding: 10px;
+}
+
+.video-info h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.video-info p {
+  color: #737373;
+  font-size: 11px;
+}
+
+
+/* ==============================
+   VIDEO DETAIL
+============================== */
+
+.video-detail {
+  width: 100%;
+  padding: 28px 4% 48px;
+}
+
+.back-home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 18px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.back-home:hover {
+  color: #d71920;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.detail-main {
+  min-width: 0;
+}
+
+.detail-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #090909;
+}
+
+.detail-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detail-title {
+  margin: 16px 0;
+  font-size: 22px;
+}
+
+.video-channel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid #e8e8e8;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.channel-info,
+.video-actions,
+.reaction-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.channel-info {
+  min-width: 0;
+  gap: 12px;
+}
+
+.channel-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.channel-info h2 {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.channel-info p {
+  margin-top: 4px;
+  color: #737373;
+  font-size: 12px;
+}
+
+.subscribe-button,
+.video-actions button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #dedede;
+  border-radius: 20px;
+  background: #f5f5f5;
+  color: #171717;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.subscribe-button {
+  margin-left: 4px;
+  border-color: #d71920;
+  background: #d71920;
+  color: #fff;
+}
+
+.subscribe-button:hover {
+  border-color: #b9151b;
+  background: #b9151b;
+}
+
+.subscribe-button.subscribed {
+  border-color: #dedede;
+  background: #f5f5f5;
+  color: #171717;
+}
+
+.video-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.reaction-buttons {
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 20px;
+  background: #f5f5f5;
+}
+
+.video-actions .reaction-buttons button {
+  border: 0;
+  border-radius: 0;
+}
+
+.video-actions .reaction-buttons button + button {
+  border-left: 1px solid #dedede;
+}
+
+.video-actions button:hover,
+.video-actions button.selected {
+  background: #fce8e9;
+  color: #b9151b;
+}
+
+.video-actions .share-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.share-message {
+  width: 100%;
+  color: #737373;
+  font-size: 12px;
+  text-align: right;
+}
+
+.suggested-videos {
+  min-width: 0;
+}
+
+.suggested-videos > h2 {
+  margin-bottom: 14px;
+  font-size: 17px;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestion-card {
+  display: grid;
+  grid-template-columns: minmax(110px, 145px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+}
+
+.suggestion-thumbnail {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  border-radius: 7px;
+  background: #171717;
+  color: #fff;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.suggestion-card:hover .suggestion-thumbnail {
+  background: #d71920;
+}
+
+.suggestion-info {
+  min-width: 0;
+}
+
+.suggestion-info h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.suggestion-info p {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #737373;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
+
+@media (max-width: 1000px) {
+  .video-feed {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 18px;
+  }
+
+  .video-channel-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .video-actions {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 600px) {
+  .navbar {
+    height: 58px;
+    padding: 0 15px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  .navbar nav {
+    display: none;
+  }
+
+  .feed {
+    padding: 20px 12px;
+  }
+
+  .feed-heading h1 {
+    font-size: 22px;
+  }
+
+  .video-feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 9px;
+  }
+
+  .video-card {
+    border-radius: 7px;
+  }
+
+  .video-info {
+    padding: 8px;
+  }
+
+  .video-info h3 {
+    font-size: 12px;
+  }
+
+  .video-info p {
+    font-size: 10px;
+  }
+
+  .video-detail {
+    padding: 18px 12px 32px;
+  }
+
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .detail-player {
+    border-radius: 7px;
+  }
+
+  .detail-title {
+    margin: 13px 0;
+    font-size: 19px;
+  }
+
+  .video-channel-actions {
+    gap: 14px;
+  }
+
+  .channel-info {
+    width: 100%;
+    gap: 9px;
+  }
+
+  .channel-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .channel-info h2 {
+    font-size: 13px;
+  }
+
+  .subscribe-button {
+    margin-left: auto;
+  }
+
+  .video-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .subscribe-button,
+  .video-actions button {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .share-message {
+    text-align: left;
+  }
+
+  .suggestion-card {
+    grid-template-columns: minmax(120px, 40%) minmax(0, 1fr);
+  }
+
+  .suggested-videos > h2 {
+    font-size: 16px;
+  }
+}
